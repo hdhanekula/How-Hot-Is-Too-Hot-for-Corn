@@ -1,0 +1,31 @@
+{
+  "data_profile": {
+    "raw_rows": 13012,
+    "raw_columns": 21,
+    "removed_rows_without_county_ansi": 137,
+    "retained_county_year_rows": 12875,
+    "duplicate_state_county_year_keys": 0,
+    "first_year": 1980,
+    "last_year": 2025
+  },
+  "matched_county_analysis": {
+    "matched_counties": 265,
+    "mean_2011_bu_acre": 152.9101886792453,
+    "mean_2012_bu_acre": 106.94037735849057,
+    "mean_change_2012_minus_2011": -45.969811320754715,
+    "mean_decline_bu_acre": 45.969811320754715,
+    "decline_95pct_CI_lower": 42.78531796610139,
+    "decline_95pct_CI_upper": 49.15430467540804,
+    "two_sided_p_value": 2.6515975206164633e-82
+  },
+  "historical_context": {
+    "mean_of_annual_county_mean_1980_2000": 119.12131545329215,
+    "mean_of_annual_county_mean_2001_2025": 171.1475591948309,
+    "difference_bu_acre": 52.02624374153875
+  },
+  "persistence_baseline": {
+    "holdout_years": "2021\u20132025",
+    "test_observations": 1044,
+    "overall_mae_bu_acre": 14.645689655172417
+  }
+}

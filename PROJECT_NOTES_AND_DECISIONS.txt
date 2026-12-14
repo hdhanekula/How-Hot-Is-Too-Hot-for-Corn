@@ -1,0 +1,34 @@
+PROJECT DECISIONS CARRIED FORWARD FROM THE WEEK 1 HANDOFF
+
+Research question (submitted proposal):
+In Iowa, Illinois and Indiana counties, above what July-August temperature does county corn yield drop, by how many bushels per acre per degree, and is the drop bigger in 2001-2025 than in 1980-2000?
+
+Stakeholder:
+A crop-insurance actuary who sets county premium rates for corn insurance policies.
+
+Data sources:
+- USDA NASS Quick Stats bulk crops file: county corn-for-grain yield, survey source, county aggregation, annual reference period.
+- NOAA NCEI nClimDiv county monthly maximum temperature, average temperature, and precipitation.
+
+Geography and period:
+- Primary: Iowa, Illinois, Indiana.
+- Comparison: Nebraska and Kansas.
+- 1980-2025 for the study panel.
+
+Known traps to verify against the actual downloads:
+1. NOAA/NCDC uses alphabetical state codes; NASS uses FIPS codes. For the study states:
+   NOAA 11=IL -> FIPS 17; NOAA 12=IN -> FIPS 18; NOAA 13=IA -> FIPS 19;
+   NOAA 14=KS -> FIPS 20; NOAA 25=NE -> FIPS 31.
+2. County code 998 is “OTHER (COMBINED) COUNTIES”; it is not a single county with a one-to-one weather record.
+3. NOAA missing sentinels documented/observed in the handoff: -99.99 and -99.90.
+4. NASS values can be suppressed, e.g. (D); these are unavailable values, not zero yields.
+5. County reporting declines over time; later work should examine a balanced-panel sensitivity check.
+6. Monthly climate data cannot provide true daily degree days. Describe any heat-threshold proxy as monthly-based and limited.
+
+Important analysis caveats:
+- Do not claim causation from observational county data.
+- Preserve raw source files. Make cleaning decisions on a copy/derived dataset.
+- Check the state-code mapping with Polk County, Iowa: NASS GEOID 19153 should match NOAA state 13, county 153.
+- Clustering by only three states is not defensible for conventional cluster-robust inference; the submitted proposal selected county and year clustering.
+
+Week 2 task does not require model fitting. Focus on actual file provenance, row grain, time coverage, missingness, anomalies, and explicit decisions.
